@@ -28,6 +28,7 @@ LM Studio's models from the server itself and refreshes them on its own, so no m
    ```
 
    or on the Plugins page choose **Add plugin** with the same source.
+
 2. Start LM Studio's server (Developer → Start server; it listens on `http://localhost:1234`).
 3. In Pi Roam: **Global → Settings → + New → Model provider → LM Studio**.
 4. Keep or change the address (prefilled with `http://localhost:1234/v1`) and choose **Make**.
@@ -37,14 +38,14 @@ The provider is a person's to make: Pi Roam only lets a person create a model pr
 
 ## What's in the plugin
 
-| File | What it is |
-| --- | --- |
-| `contract.ts` | the `lmstudio.models` kind, implementing `pi.providers.model-provider`: its address value, `setAddress`, the Configure tick and the make input |
-| `server.ts` | the server facet: the per-provider `offered` object that polls and caches the discovery, the kind's `ModelProvider` implementation (info, models, Refresh, authorize, prompt cache), and the `ModelDefinitions` entry workers fetch definitions through |
-| `worker.ts` | the worker facet: pi-ai's OpenAI-completions request code for the kind |
-| `web.tsx` | the page facet: the make form, the Settings face (models, Refresh models, address, failures) and the status line |
-| `address.ts` | the address as the plugin reads it (http/https, path ending in `/v1`) and the server root it derives |
-| `test/server.test.ts` | tests with a fake LM Studio server: native discovery, definition shape, `/v1/models` fallback, address change, Refresh, unreachable server |
+| File                  | What it is                                                                                                                                                                                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `contract.ts`         | the `lmstudio.models` kind, implementing `pi.providers.model-provider`: its address value, `setAddress`, the Configure tick and the make input                                                                                                          |
+| `server.ts`           | the server facet: the per-provider `offered` object that polls and caches the discovery, the kind's `ModelProvider` implementation (info, models, Refresh, authorize, prompt cache), and the `ModelDefinitions` entry workers fetch definitions through |
+| `worker.ts`           | the worker facet: pi-ai's OpenAI-completions request code for the kind                                                                                                                                                                                  |
+| `web.tsx`             | the page facet: the make form, the Settings face (models, Refresh models, address, failures) and the status line                                                                                                                                        |
+| `address.ts`          | the address as the plugin reads it (http/https, path ending in `/v1`) and the server root it derives                                                                                                                                                    |
+| `test/server.test.ts` | tests with a fake LM Studio server: native discovery, definition shape, `/v1/models` fallback, address change, Refresh, unreachable server                                                                                                              |
 
 ## Review notes
 
@@ -59,15 +60,21 @@ The provider is a person's to make: Pi Roam only lets a person create a model pr
   the person configured.
 - The dev dependency on `@earendil-works/pi-roam` is pinned to the published `1.11.0` for type checks and tests; the
   peer range is `^1.10.0`, the API version the plugin was written and run against.
+- Tooling: oxlint for linting, oxfmt for formatting, TypeScript for types. `pi-roam plugin check` needs Node 26.15.1
+  or newer; oxlint's native binding doesn't load under some hardened Node builds (e.g. a desktop app's bundled Node), so
+  `npm run check` keeps it out and `npm run plugin:check` runs it on its own.
 
 ## Develop
 
 ```sh
 npm install --ignore-scripts
-npm run format
-npm run check
+npm run check        # tsc, oxlint, oxfmt --check
+npm run format       # oxfmt
 npm test
+npm run plugin:check # pi-roam plugin check (needs Node 26.15.1 or newer)
 ```
+
+Linting is [oxlint](https://oxc.rs) (`.oxlintrc.json`) and formatting [oxfmt](https://oxc.rs) (`.editorconfig`).
 
 ## License
 

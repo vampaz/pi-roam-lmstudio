@@ -17,22 +17,22 @@ export const LMSTUDIO_PROVIDER = "lmstudio" as ProviderTypeId;
  * one); `signInAgain` is refused (there is nothing to sign in to).
  */
 export const LmStudioModels = lmstudioPlugin.thing("models", {
-	implements: ModelProvider,
-	version: 1,
-	make: { atLeast: editor, for: "people" },
-	state: { address: str() },
-	methods: {
-		/** Changes the server's address (an http(s) URL; /v1 is added when its path has it not). */
-		setAddress: method(obj({ baseUrl: str({ min: 1, max: 2000 }) })),
-	},
-	ticks: {
-		configure: {
-			label: messages.message("tickConfigure"),
-			for: "people",
-			gives: ["address", "setAddress"],
-		},
-	},
-	input: obj({ baseUrl: opt(str({ min: 1, max: 2000 })) }),
+  implements: ModelProvider,
+  version: 1,
+  make: { atLeast: editor, for: "people" },
+  state: { address: str() },
+  methods: {
+    /** Changes the server's address (an http(s) URL; /v1 is added when its path has it not). */
+    setAddress: method(obj({ baseUrl: str({ min: 1, max: 2000 }) })),
+  },
+  ticks: {
+    configure: {
+      label: messages.message("tickConfigure"),
+      for: "people",
+      gives: ["address", "setAddress"],
+    },
+  },
+  input: obj({ baseUrl: opt(str({ min: 1, max: 2000 })) }),
 });
 
 /** The id of the one thing of `LmStudioModels` made for a server. */
