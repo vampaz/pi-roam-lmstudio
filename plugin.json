@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "lmstudio",
+	"version": "0.1.0",
+	"title": "LM Studio",
+	"description": "Models from a local LM Studio server: a model provider kind that discovers LM Studio's models from its own API and refreshes them on its own."
+}
